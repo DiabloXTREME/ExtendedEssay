@@ -4,14 +4,48 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+
     <groupId>com.ee</groupId>
     <artifactId>ExtendedEssay321</artifactId>
     <version>1.0-SNAPSHOT</version>
-
+    <repositories>
+        <repository>
+            <id>akka-secure</id>
+            <name>Akka Secure</name>
+            <url>https://repo.akka.io/ktXK1qIkhOFbyWHwx30c6Gsai7dU5D0-AQ_eElre27cgwPml/secure</url>
+        </repository>
+    </repositories>
+    <pluginRepositories>
+        <pluginRepository>
+            <id>akka-secure-plugins</id>
+            <name>Akka Secure Plugins</name>
+            <url>https://repo.akka.io/ktXK1qIkhOFbyWHwx30c6Gsai7dU5D0-AQ_eElre27cgwPml/secure</url>
+        </pluginRepository>
+    </pluginRepositories>
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <akka.version>2.10.21</akka.version>
     </properties>
-    
+
+    <dependencies>
+        <dependency>
+            <groupId>com.typesafe.akka</groupId>
+            <artifactId>akka-actor-typed_2.13</artifactId>
+            <version>${akka.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.typesafe.akka</groupId>
+            <artifactId>akka-actor-testkit-typed_2.13</artifactId>
+            <version>${akka.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 </project>
