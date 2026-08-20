@@ -36,7 +36,8 @@ public class basics extends AbstractBehavior<basics.Command>{
     }
 
     // Default message, so that that ChangeMessage doesn't need to be called
-    private String message = "Hello World";
+    private String message = "Hello World" +  this.getClass();
+
 
     private basics(ActorContext<Command> context){
             super(context);

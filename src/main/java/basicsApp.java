@@ -8,8 +8,5 @@ public class basicsApp {
     system.tell(new basics.ChangeMessage("Hello Actors!"));
     system.tell(basics.SayHello.INSTANCE);
     system.tell(basics.SayHello.INSTANCE);
-    for(int i = 0; i <10000000; i ++){
-        system.tell(basics.SayHello.INSTANCE);
-    }
     }
 }
