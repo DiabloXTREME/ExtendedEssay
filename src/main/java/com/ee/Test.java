@@ -52,7 +52,7 @@ public abstract class Test {
 
     public void run(){
         status = Main.state.WARMUP;
-
+        conditionalTimer(warmupOngoing, warmup, this::runWarmup);
         status = Main.state.RUNNING;
         for(int i = 1; i < numberOfTests+1; i ++){
             runTest(i);
