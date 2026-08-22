@@ -12,7 +12,9 @@ import akka.actor.typed.javadsl.Receive;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public enum state{WARMUP, RUNNING, COOLDOWN, FINISHING};
-    public static void main (String[] args){
-
+    public enum typeOfTest{CPU, LATENCY, FAULT};
+    public static void main (String[] args) {
+        ActorTest test = new ActorTest(typeOfTest.CPU, 10);
+        System.out.println(test);
     }
 }
