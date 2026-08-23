@@ -45,7 +45,6 @@ public abstract class Test {
         this.dataSaved = false;
         this.port = 1234;
         this.ip = InetAddress.getLocalHost();
-        this.buffer = null;
 
     }
 
@@ -62,14 +61,18 @@ public abstract class Test {
         conditionalTimer(warmupOngoing, warmup, this::runWarmup);
         status = Main.state.RUNNING;
         for (int i = 1; i < numberOfTests + 1; i++) {
-            runTest();
+            try {
+                runTest(5);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
             idleLoop();
         }
         status = Main.state.FINISHING;
 
     }
 
-    public abstract void runTest() throws IOException;
+    public abstract void runTest(int minutes) throws IOException;
 
     public abstract void idle();
 

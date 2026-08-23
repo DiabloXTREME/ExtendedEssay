@@ -18,20 +18,22 @@ public class ThreadTest extends Test {
     }
 
     @Override
-    public void runTest() throws IOException {
+    public void runTest(int minutes) throws IOException {
         ServerSocket server = new ServerSocket(8080);
-        Socket socket = server.accept();
-        try {
-            if (threadCount <= MAX_THREADS) {
-                handleSocketConnection(socket);
-            } else {
+        long startTime = System.nanoTime();
+        while(System.nanoTime() - startTime < (minutes * 10L ^6) ) {
+            Socket socket = server.accept();
+            try {
+                if (threadCount <= MAX_THREADS) {
+                    handleSocketConnection(socket);
+                } else {
+                    queue.add(socket);
+                    useQueue();
+                }
+            } catch (Throwable E) {
                 queue.add(socket);
-                useQueue();
             }
-        } catch (Throwable E) {
-            queue.add(socket);
         }
-
     }
 
     private void useQueue() {
@@ -79,12 +81,23 @@ public class ThreadTest extends Test {
 
     @Override
     public void idle() {
-
+        System.out.println("Idle");
     }
 
 
     @Override
     public void runWarmup() {
-
+        for(int i = 0; i < 100; i++){
+            Thread thread = new Thread(
+                    () ->{
+                        try {
+                            Thread.sleep(10);
+                        } catch (InterruptedException e) {
+                            throw new RuntimeException(e);
+                        }
+                    }
+            );
+            thread.start();
+        }
     }
 }
