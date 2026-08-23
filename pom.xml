@@ -8,18 +8,20 @@
     <groupId>com.ee</groupId>
     <artifactId>ExtendedEssay321</artifactId>
     <version>1.0-SNAPSHOT</version>
+
     <repositories>
         <repository>
             <id>akka-secure</id>
             <name>Akka Secure</name>
-            <url>https://repo.akka.io//secure</url>
+            <url>https://repo.akka.io/ktXK1qIkhOFbyWHwx30c6Gsai7dU5D0-AQ_eElre27cgwPml/secure</url>
         </repository>
     </repositories>
     <pluginRepositories>
+
         <pluginRepository>
             <id>akka-secure-plugins</id>
             <name>Akka Secure Plugins</name>
-            <url>https://repo.akka.io//secure</url>
+            <url>https://repo.akka.io/ktXK1qIkhOFbyWHwx30c6Gsai7dU5D0-AQ_eElre27cgwPml/secure</url>
         </pluginRepository>
     </pluginRepositories>
     <properties>
@@ -27,6 +29,15 @@
         <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <akka.version>2.10.21</akka.version>
+        <executions>
+            <execution>
+                <goals>
+                    <goal>
+                        test
+                    </goal>
+                </goals>
+            </execution>
+        </executions>
     </properties>
 
     <dependencies>

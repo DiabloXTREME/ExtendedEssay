@@ -1,11 +1,12 @@
 package com.ee;
 
+import java.net.UnknownHostException;
 import java.util.ArrayList;
 
 import com.ee.DataPoint;
 
 public class Testing {
-    public static void CSVTest() {
+    public static void CSVTest() throws UnknownHostException {
         ArrayList<DataPoint> testPayload = new ArrayList<DataPoint>();
         for (int i = 0; i < 10; i++) {
             testPayload.add(
@@ -26,7 +27,7 @@ public class Testing {
         DataHandler.writeData(test, testPayload);
 
     }
-    public static void main(String[] args){
+    public static void main(String[] args) throws UnknownHostException {
         CSVTest();
     }
 }
