@@ -12,14 +12,14 @@
         <repository>
             <id>akka-secure</id>
             <name>Akka Secure</name>
-            <url>https://repo.akka.io/ktXK1qIkhOFbyWHwx30c6Gsai7dU5D0-AQ_eElre27cgwPml/secure</url>
+            <url>https://repo.akka.io//secure</url>
         </repository>
     </repositories>
     <pluginRepositories>
         <pluginRepository>
             <id>akka-secure-plugins</id>
             <name>Akka Secure Plugins</name>
-            <url>https://repo.akka.io/ktXK1qIkhOFbyWHwx30c6Gsai7dU5D0-AQ_eElre27cgwPml/secure</url>
+            <url>https://repo.akka.io//secure</url>
         </pluginRepository>
     </pluginRepositories>
     <properties>

@@ -1,6 +1,6 @@
 package com.ee;
 
-public class Benchmarker {
+public class Benchmarker{
     private final int magnitude, failure_slices;
 
     public Benchmarker(){
