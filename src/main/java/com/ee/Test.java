@@ -1,5 +1,6 @@
 package com.ee;
 
+import java.io.IOException;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.time.LocalDateTime;
@@ -30,7 +31,6 @@ public abstract class Test {
     private Main.typeOfTest type;
     private int port;
     private InetAddress ip;
-    private byte[] buffer;
 
 
     public Test(String name, Main.typeOfTest type, int numberOfTests) throws UnknownHostException {
@@ -62,14 +62,14 @@ public abstract class Test {
         conditionalTimer(warmupOngoing, warmup, this::runWarmup);
         status = Main.state.RUNNING;
         for (int i = 1; i < numberOfTests + 1; i++) {
-            runTest(i);
+            runTest();
             idleLoop();
         }
         status = Main.state.FINISHING;
 
     }
 
-    public abstract void runTest(int increment);
+    public abstract void runTest() throws IOException;
 
     public abstract void idle();
 
