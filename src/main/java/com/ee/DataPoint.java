@@ -2,40 +2,18 @@ package com.ee;
 
 // Monad because I am slowly loosing my grip on reality
 public class DataPoint{
-    private double decimalValue;
-    private int integerValue;
-    private long longValue;
-    private boolean isDecimal, isInteger, isLong;
+    private Number value1;
+    private Number value2;
 
-    public DataPoint(double decimal){
-        this.decimalValue = decimal;
-        isDecimal = true;
-        isInteger = false;
-        isLong = false;
+    public DataPoint(Number val1, Number val2){
+        this.value1 = val1;
+        this.value2 = val2;
     }
 
-    public DataPoint(int integer){
-        this.integerValue = integer;
-        isInteger = true;
-        isLong = false;
-        isDecimal = false;
+    public String xToString(){
+        return value1.toString();
     }
-
-    public DataPoint(long longer){
-        this.longValue = longer;
-        isLong = true;
-        isDecimal = false;
-        isInteger = false;
-    }
-
-    @Override
-    public String toString(){
-        // filthy formatting but ehhh
-        if(isDecimal)
-            return Double.toString(decimalValue);
-        else if (isInteger)
-            return Integer.toString(integerValue);
-        else
-            return Long.toString(longValue);
+    public String yToString(){
+        return value2.toString();
     }
 }
