@@ -1,5 +1,7 @@
 package com.ee;
 
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.time.LocalDateTime;
 
 /**
@@ -26,9 +28,12 @@ public abstract class Test {
     private long time1, time2;
     private Main.state status;
     private Main.typeOfTest type;
+    private int port;
+    private InetAddress ip;
+    private byte[] buffer;
 
 
-    public Test(String name, Main.typeOfTest type, int numberOfTests) {
+    public Test(String name, Main.typeOfTest type, int numberOfTests) throws UnknownHostException {
         this.name = name;
         this.type = type;
         this.numberOfTests = numberOfTests;
@@ -38,6 +43,10 @@ public abstract class Test {
         this.warmupOngoing = true;
         this.cooldownOn = false;
         this.dataSaved = false;
+        this.port = 1234;
+        this.ip = InetAddress.getLocalHost();
+        this.buffer = null;
+
     }
 
     public Main.typeOfTest getType() {
