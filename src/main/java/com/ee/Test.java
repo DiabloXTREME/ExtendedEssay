@@ -67,11 +67,11 @@ public abstract class Test {
     public abstract void runWarmup();
 
     private void conditionalTimer(boolean condition, int duration, Runnable func) {
-        // Runnable is a special Object which takes in a function, and then lets it be ran. Interesting.
+        // Runnable is a special Object which takes in a function, and then lets it be run. Interesting.
         time1 = System.nanoTime();
         while (condition) {
             func.run();
-            if ((System.nanoTime() - time1) >= duration) {
+            if ((System.nanoTime() - time1) >= duration*1_000_000_000L) { // Duration: Seconds -> Nanoseconds
                 condition = false;
             }
         }
