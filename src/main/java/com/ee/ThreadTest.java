@@ -21,7 +21,7 @@ public class ThreadTest extends Test {
     public void runTest(int minutes) throws IOException {
         ServerSocket server = new ServerSocket(8080);
         long startTime = System.nanoTime();
-        while(System.nanoTime() - startTime < (minutes * 10L ^6) ) {
+        while(System.nanoTime() - startTime < (minutes * 1_000_000_000L) ) {
             Socket socket = server.accept();
             try {
                 if (threadCount <= MAX_THREADS) {
