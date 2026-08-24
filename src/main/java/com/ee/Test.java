@@ -95,6 +95,10 @@ public abstract class Test {
         status = Main.state.RUNNING;
     }
 
+    public int getWarmupSeconds(){
+        return warmup;
+    }
+
     @Override
     public String toString() {
         return name + "|" + type + "\n" + testDate + "\n" ;
