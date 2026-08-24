@@ -19,9 +19,9 @@ public class ThreadTest extends Test {
 
     @Override
     public void runTest(int minutes) throws IOException {
-        ServerSocket server = new ServerSocket(8080);
+        ServerSocket server = new ServerSocket(getPort());
         long startTime = System.nanoTime();
-        while(System.nanoTime() - startTime < (minutes * 10L ^6) ) {
+        while(System.nanoTime() - startTime < minutes * 60_000_000_000L) {
             Socket socket = server.accept();
             try {
                 if (threadCount <= MAX_THREADS) {
@@ -52,11 +52,16 @@ public class ThreadTest extends Test {
     private void handleSocketConnection(Socket socket) {
         Thread thread = new Thread(
                 () -> {
+                    boolean failure = false;
                     try {
+                        String request = RequestUtil.readRequest(socket);
+                        failure = RequestUtil.isFailureRequest(request);
                         Thread.sleep(5);
-                    } catch (InterruptedException e) {
+                    } catch (InterruptedException | IOException e) {
                         throw new RuntimeException(e);
                     } finally {
+                        // Respond before crashing so wrk2 still sees a completed request -
+                        // the OS thread dying afterwards is the point being measured.
                         try {
                             OutputStream out = socket.getOutputStream(); // Basically what is used to send back a response
                             String response =
@@ -71,6 +76,9 @@ public class ThreadTest extends Test {
                             socket.close();
                         } catch (Exception ignore) {
                         }
+                    }
+                    if (failure) {
+                        throw new SimulatedFailureException("Injected failure: crashing thread " + Thread.currentThread().getName());
                     }
                 }
         );

@@ -52,6 +52,10 @@ public abstract class Test {
         return type;
     }
 
+    public int getPort() {
+        return port;
+    }
+
     public String getName() {
         return name;
     }
