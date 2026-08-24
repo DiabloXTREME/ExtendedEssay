@@ -14,13 +14,13 @@ import java.net.Socket;
 import java.net.UnknownHostException;
 
 /**
- * Akka-actor equivalent of {@link ThreadTest}/{@link VirtualTest}: one
+ * Akka-actor equivalent of {@link ThreadExp}/{@link VirtualExp}: one
  * {@link ConnectionActor} is spawned per accepted socket by a root guardian
  * actor. {@code ServerSocket.accept()} still blocks the calling (plain)
  * thread, same as the other two tests - only the per-connection handling is
  * done by actors, which is what's actually being compared.
  */
-public class ActorTest extends Test {
+public class ActorExp extends Test {
 
     interface RootCommand {
     }
@@ -38,7 +38,7 @@ public class ActorTest extends Test {
 
     private ActorSystem<RootCommand> system;
 
-    public ActorTest(Main.typeOfTest type, int numberOfTests) throws UnknownHostException {
+    public ActorExp(Main.typeOfTest type, int numberOfTests) throws UnknownHostException {
         super("Actor", type, numberOfTests);
     }
 
@@ -99,5 +99,21 @@ public class ActorTest extends Test {
             getContext().spawn(supervised, "connection-" + childCounter + "-" + System.nanoTime());
             return this;
         }
+    }
+
+    /**
+     * Runs this experiment as a standalone process: {@code java -cp <classpath> com.ee.ActorExp <TYPE> <minutes>}.
+     * Launched by {@link Benchmarker} pinned to specific cores via {@code taskset}.
+     */
+    public static void main(String[] args) throws Exception {
+        Main.typeOfTest type = Main.typeOfTest.valueOf(args[0]);
+        int minutes = Integer.parseInt(args[1]);
+
+        ActorExp exp = new ActorExp(type, 1);
+        long warmupStart = System.nanoTime();
+        while (System.nanoTime() - warmupStart < exp.getWarmupSeconds() * 1_000_000_000L) {
+            exp.runWarmup();
+        }
+        exp.runTest(minutes);
     }
 }

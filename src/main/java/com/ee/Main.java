@@ -17,7 +17,7 @@ public class Main {
     public enum typeOfTest{CPU, LATENCY, FAULT};
     static void main(String[] args) {
         try {
-            ThreadTest CPU_Test = new ThreadTest(typeOfTest.CPU, 5);
+            ThreadExp CPU_Test = new ThreadExp(typeOfTest.CPU, 5);
             CPU_Test.run();
         } catch (UnknownHostException e) {
             throw new RuntimeException(e);

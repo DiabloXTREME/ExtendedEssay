@@ -8,12 +8,12 @@ import java.net.UnknownHostException;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
-public class ThreadTest extends Test {
+public class ThreadExp extends Test {
     private BlockingQueue<Socket> queue = new LinkedBlockingQueue<>(); // A BlockingQueue is basically a Queue but it can, when .put() is used, block a thread until there is a response
     private final int MAX_THREADS = 1_000_000;
     private int threadCount = 0;
 
-    public ThreadTest(Main.typeOfTest type, int numberOfTests) throws UnknownHostException {
+    public ThreadExp(Main.typeOfTest type, int numberOfTests) throws UnknownHostException {
         super("Thread", type, numberOfTests);
     }
 
@@ -107,5 +107,21 @@ public class ThreadTest extends Test {
             );
             thread.start();
         }
+    }
+
+    /**
+     * Runs this experiment as a standalone process: {@code java -cp <classpath> com.ee.ThreadExp <TYPE> <minutes>}.
+     * Launched by {@link Benchmarker} pinned to specific cores via {@code taskset}.
+     */
+    public static void main(String[] args) throws Exception {
+        Main.typeOfTest type = Main.typeOfTest.valueOf(args[0]);
+        int minutes = Integer.parseInt(args[1]);
+
+        ThreadExp exp = new ThreadExp(type, 1);
+        long warmupStart = System.nanoTime();
+        while (System.nanoTime() - warmupStart < exp.getWarmupSeconds() * 1_000_000_000L) {
+            exp.runWarmup();
+        }
+        exp.runTest(minutes);
     }
 }

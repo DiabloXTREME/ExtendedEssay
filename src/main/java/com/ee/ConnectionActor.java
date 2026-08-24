@@ -14,7 +14,7 @@ import java.net.Socket;
  * Handles exactly one accepted socket, then stops. Mirrors what the
  * ThreadTest/VirtualTest handler does per-connection, except here a request
  * marked as a failure is "crashed" by letting the exception escape the
- * message handler - {@link ActorTest} supervises this behavior with
+ * message handler - {@link ActorExp} supervises this behavior with
  * {@code SupervisorStrategy.stop()} so an uncaught throwable here actually
  * terminates the actor instead of Akka's default restart-on-failure.
  */

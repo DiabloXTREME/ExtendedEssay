@@ -23,7 +23,7 @@ public class Testing {
                     new DataPoint((long)(Math.random() * 100 * i), (long)(Math.random() * 100 * i))
             );
         }
-        ActorTest test = new ActorTest(Main.typeOfTest.CPU, 100);
+        ActorExp test = new ActorExp(Main.typeOfTest.CPU, 100);
         DataHandler.writeData(test, testPayload);
 
     }

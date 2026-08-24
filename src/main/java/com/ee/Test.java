@@ -56,6 +56,10 @@ public abstract class Test {
         return port;
     }
 
+    public int getWarmupSeconds() {
+        return warmup;
+    }
+
     public String getName() {
         return name;
     }

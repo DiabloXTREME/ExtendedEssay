@@ -15,10 +15,10 @@ import java.net.UnknownHostException;
  * schedule far more of them without exhausting OS resources - that
  * difference is exactly what this test is measuring against ThreadTest.
  */
-public class VirtualTest extends Test {
+public class VirtualExp extends Test {
     private int threadCount = 0;
 
-    public VirtualTest(Main.typeOfTest type, int numberOfTests) throws UnknownHostException {
+    public VirtualExp(Main.typeOfTest type, int numberOfTests) throws UnknownHostException {
         super("VirtualThread", type, numberOfTests);
     }
 
@@ -86,5 +86,21 @@ public class VirtualTest extends Test {
                     }
             );
         }
+    }
+
+    /**
+     * Runs this experiment as a standalone process: {@code java -cp <classpath> com.ee.VirtualExp <TYPE> <minutes>}.
+     * Launched by {@link Benchmarker} pinned to specific cores via {@code taskset}.
+     */
+    public static void main(String[] args) throws Exception {
+        Main.typeOfTest type = Main.typeOfTest.valueOf(args[0]);
+        int minutes = Integer.parseInt(args[1]);
+
+        VirtualExp exp = new VirtualExp(type, 1);
+        long warmupStart = System.nanoTime();
+        while (System.nanoTime() - warmupStart < exp.getWarmupSeconds() * 1_000_000_000L) {
+            exp.runWarmup();
+        }
+        exp.runTest(minutes);
     }
 }
