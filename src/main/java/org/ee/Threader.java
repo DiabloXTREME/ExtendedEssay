@@ -12,20 +12,28 @@ public class Threader {
     private static ThreadPoolExecutor threadPool;
     private static long startTime;
     private static long minutes;
+    private static long warmup;
 
     static void main(String[] args) throws IOException {
         ServerSocket server = new ServerSocket(1234);
         threadPool = (ThreadPoolExecutor) Executors.newCachedThreadPool(); // Basically the Thread Pool can grow unrestricted
         startTime = System.nanoTime();
         minutes = (long) 5 * 60 * 1_000_000_000; // Five minutes in nanoseconds
-        while(System.nanoTime() - startTime < minutes){
+        warmup = (long) 60 * 1_000_000_000; // One minute in nanoseconds
+        // Warmup
+        while (System.nanoTime() - startTime < warmup) {
+            threadPool.execute(() -> {
+                System.out.println("Warmup");
+            });
+        }
+        while (System.nanoTime() - startTime < minutes) {
             Socket socket = server.accept();
-            threadPool.execute(() ->{
+            threadPool.execute(() -> {
                 try {
                     process(socket);
                 } catch (InterruptedException | IOException e) { // IntelliJ demands that I add this
                     throw new RuntimeException(e);
-                } catch (ArithmeticException e){
+                } catch (ArithmeticException e) {
                     throw new RuntimeException("Fail Condition");
                 }
             });
@@ -33,7 +41,7 @@ public class Threader {
     }
 
     public static void process(Socket s) throws InterruptedException, IOException {
-        if(Arrays.toString(s.getInputStream().readAllBytes()).contains("fail"))
+        if (Arrays.toString(s.getInputStream().readAllBytes()).contains("fail"))
             throw new ArithmeticException();
         Thread.sleep(5);
         OutputStream out = s.getOutputStream();
